@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Added X-UA-Compatible for legacy IE support -->
+  <meta name="viewport" content="width=device-width,initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimal-ui">
+
+  <!-- SEO Meta Tags -->
+  <title>JSCaleb’s Roblox Scripting & VFX Portfolio | Roblox Developer & VFX Artist</title>
+  <meta name="description" content="Portfolio of JSCaleb, a Roblox developer specializing in scripting and VFX. Featuring scripting demos, original stylized effects, Roblox projects, collaborations, and contact info.">
+  <meta name="keywords" content="Roblox, scripting, VFX, visual effects, portfolio, developer, scripter, game development, game-feel, beams, sparks, anime, projects, collaborations, commissions">
+  <meta name="author" content="JSCaleb">
+  <meta property="og:title" content="JSCaleb’s Roblox Scripting & VFX Portfolio">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="JSCaleb's portfolio – Roblox scripting, stylized VFX, unique effects and projects. See YouTube demos and past collaborations.">
+  <meta property="og:image" content="https://droploot.org/images/social-default-roblox-vfx.png">
+  <meta property="og:url" content="https://YOURDOMAIN.example.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JSCaleb’s Roblox Scripting & VFX Portfolio">
+  <meta name="twitter:description" content="Roblox scripting, VFX project demos, custom effects, and collaborations. Portfolio by Caleb.">
+  <meta name="twitter:image" content="https://droploot.org/images/social-default-roblox-vfx.png">
+  <link rel="canonical" href="https://YOURDOMAIN.example.com/">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main-bg: #22221f;
+      --yellow: #ffd600;
+      --yellow-dark: #d4bb00;
+      --yellow-light: #fff7cc;
+      --header-bg: #181712;
+      --panel-bg: #345;
+      --white: #f8f8fa;
+      --accent: #232458;
+      --border-radius: 17px;
+      --shadow: 0 4px 16px #100a0a33, 0 1px 1.5px #ffd60055 inset;
+      --card-grad: linear-gradient(135deg, #fffbe780 60%, #ffd600cc 100%);
+      --panel-glow: 0 1px 10px #fbe36044;
+    }
+
+    html, body {
+      background: var(--main-bg);
+      margin: 0; padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      color: #202122;
+      font-size: 17px;
+      -webkit-tap-highlight-color: rgba(0,0,0,0);
+      scroll-behavior: smooth;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+    }
+    body {
+      background: radial-gradient(ellipse at top left, #fffad0 0%, #ffe17422 55%, var(--main-bg) 100%);
+    }
+
+    /* Accessibility: improved focus */
+    a, button, [tabindex] {
+      outline-color: var(--yellow-dark);
+      outline-width: 2px;
+      outline-offset: 2px;
+    }
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.7px;
+      transition: color .2s;
+      cursor: pointer;
+
+      /* Enable clickable area on mobile */
+      -webkit-tap-highlight-color: rgba(255, 214, 0, 0.2);
+    }
+    a:hover, a:focus-visible { color: var(--yellow-dark);}
+    header {
+      background: var(--header-bg);
+      color: #222;
+      padding: 0;
+      border-bottom: 6px solid var(--yellow);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0; z-index: 99;
+      user-select: none;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      /* for Safari/iOS safe area */
+      padding-top: env(safe-area-inset-top, 0);
+    }
+    .header-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .banner-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 34px 0 20px 0;
+    }
+    .site-title {
+      font-family: 'Chivo', 'Inter', Arial, sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--yellow);
+      letter-spacing: .01em;
+      background: linear-gradient(45deg, var(--yellow), #ffe68f, #ffe457, #b7a022 77%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      margin-bottom: 0.09em;
+      text-shadow: 0 2px 16px #ffe07240;
+      cursor: pointer;
+    }
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+    nav ul {
+      display: flex;
+      gap: 2.5vw;
+      list-style: none;
+      margin: 0; padding: 0 0 15px 0;
+      font-size: 1.07rem;
+      font-weight: bold;
+      font-family: 'Chivo', 'Inter', Arial, sans-serif;
+    }
+    nav a {
+      text-decoration: none;
+      color: #222;
+      padding: 5px 2px 2px;
+      border-bottom: 2.5px solid transparent;
+      transition: color .13s, border .14s;
+      letter-spacing: .015em;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    nav a.active, nav a:focus, nav a:focus-visible {
+      border-bottom: 2.5px solid var(--yellow);
+      color: var(--yellow-dark);
+      outline: none;
+    }
+    main#main-content {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 2.5vw 55px 2.5vw;
+      display: flex;
+      flex-direction: column;
+      gap: 38px;
+      align-items: start;
+    }
+    .main-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      width: 100%;
+    }
+    .profile-section, .card-section {
+      background: var(--card-grad);
+      border-radius: 31px;
+      box-shadow: var(--panel-glow);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding: 34px 40px 29px 43px;
+      align-items: flex-start;
+      border-right: 3.5px solid var(--yellow);
+      min-width: 0;
+      width: 100%;
+      margin-bottom: 0;
+    }
+    .profile-info h1 {
+      font-family: 'Chivo', 'Inter', Arial, sans-serif;
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 6px 0;
+    }
+    .profile-info p {
+      margin: 0;
+      color: #23221a;
+      font-size: 1.13rem;
+      line-height: 1.63;
+    }
+    .card-section h2 {
+      font-size: 1.28rem;
+      margin: 0 0 10px 0;
+      font-family: 'Chivo', 'Inter', Arial, sans-serif;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+      font-weight: 800;
+      text-shadow: 0 1px 3px #fffefc7d;
+    }
+    .simple-list {
+      margin: 0; padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      list-style: none;
+      font-size: 1.07rem;
+    }
+    .simple-item {
+      background: #fff8e0;
+      border-radius: 12px;
+      box-shadow: 0 1px 7px #f9e84a22;
+      padding: 10px 17px;
+      border: 2.5px solid rgba(255, 214, 0, 0.12);
+      font-size: 1.07rem;
+      margin-bottom: 0;
+      transition: box-shadow .15s, border-color .15s, background .14s;
+      cursor: pointer;
+      position: relative;
+      -webkit-tap-highlight-color: rgba(255, 214, 0, 0.12);
+      touch-action: manipulation;
+    }
+    .simple-item:active, .simple-item:hover, .simple-item:focus-within {
+      box-shadow: 0 2px 11px #ffe60c55, 0 1px 7px #f9e84a22;
+      border-color: var(--yellow);
+      background: #fffbe99b;
+    }
+    .simple-item h3 {
+      margin: 0 0 5px 0;
+      color: var(--yellow-dark);
+      font-size: 1.07rem;
+      font-weight: 700;
+      font-family: 'Chivo', 'Inter', Arial, sans-serif;
+      pointer-events: none;
+      user-select: text;
+    }
+    .simple-item p {
+      margin: 0 0 5px 0;
+      color: #222;
+      font-size: .98rem;
+      pointer-events: none;
+      user-select: text;
+    }
+    .simple-item-link {
+      position: absolute;
+      top: 0; 
+      right: 0; 
+      bottom: 0; 
+      left: 0;
+      z-index: 3;
+      opacity: 0;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      /* Remove tap highlight and allow on iOS/Safari */
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    /* Credits Section */
+    .credits-section {
+      background: #fff8d0e0;
+      border-radius: 12px;
+      box-shadow: 0 1px 9px #e8c72a22;
+      padding: 18px 26px 12px 26px;
+      border-left: 4px solid #e8cf3e;
+      font-size: 1rem;
+      color: #664e0f;
+      font-style: normal;
+      margin-bottom: 0;
+      margin-top: 22px;
+      width: 100%;
+      /* for iOS safe area */
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0));
+    }
+    /* Responsive/mobile */
+    @media (hover: none) and (pointer: coarse) {
+      /* Ensure bigger tap targets for mobile */
+      nav a, .simple-item {
+        min-height: 48px;
+        font-size: 1.19rem;
+      }
+      .site-title { font-size: 1.7rem;}
+    }
+    @media (max-width: 750px) {
+      main#main-content {
+        padding: 0 6vw 22px 6vw;
+      }
+      .header-inner { padding: 0 10px; }
+      .profile-section { padding: 19px 7vw 12px 6vw;}
+      .card-section, .credits-section { padding: 12px 4vw 10px 4vw; }
+    }
+    @media (max-width: 600px) {
+      .profile-info h1 { font-size:1.17rem;}
+      .site-title { font-size:1.4rem;}
+      nav ul {gap:2vw;}
+      .profile-section, .card-section { border-radius: 17px; }
+      .simple-item { font-size: 1.02rem; }
+    }
+    /* Legacy Browser Fallbacks */
+    @supports not (gap: 12px) {
+      .simple-list {
+        margin-bottom: 12px;
+      }
+      .main-sections {
+        margin-bottom: 36px;
+      }
+    }
+    ::selection { background: #ffe680; color: #232222;}
+    /* Mobile safe area for body */
+    body { 
+      padding-top: env(safe-area-inset-top, 0);
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="banner-row">
+        <span class="site-title" id="home-title-link" tabindex="0" role="button" aria-label="Go to top"> JSCaleb's Portfolio </span>
+      </div>
+      <nav aria-label="Main Nav">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#scripting">Scripting</a></li>
+          <li><a href="#vfx">VFX</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contributions">Contribs</a></li>
+          <li><a href="#vouches">Vouches</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <div class="main-sections">
+      <!-- ABOUT -->
+      <section class="profile-section" id="about">
+        <div class="profile-info">
+          <h1>Hey, I'm JSCaleb</h1>
+          <p>
+            Roblox scripting + VFX and all that. I like code and visuals that hit hard and feel <b>actually</b> nice to use.<br><br>
+            I do scripting that isn't boring, and stylized effects: beams, sparks, anime stuff – not the starter pack.<br><br>
+            My YouTube &amp; X (Twitter) get the freshest action, demos, and test clips.<br><br>
+            If you want something built or wanna talk game-feel, just hit me up.
+          </p>
+        </div>
+      </section>
+
+      <!-- Scripting -->
+      <section class="card-section" id="scripting">
+        <h2>Featured Scripting</h2>
+        <ul class="simple-list">
+          <li class="simple-item">
+            <a class="simple-item-link" href="https://www.youtube.com/watch?v=9fRdw94deXc" target="_blank" tabindex="0" aria-label="View Kamehameha demo" rel="noopener noreferrer"></a>
+            <h3>Kamehameha</h3>
+            <p>Energy Beam - Inspired by Dragon Ball</p>
+          </li>
+          <li class="simple-item">
+            <a class="simple-item-link" href="https://www.youtube.com/watch?v=bpcV8UsseBc" target="_blank" tabindex="0" aria-label="View Rolling System demo" rel="noopener noreferrer"></a>
+            <h3>Rolling System</h3>
+            <p>Random style/trait – Inspired by Blue Lock: Rivals</p>
+          </li>
+          <li class="simple-item">
+            <a class="simple-item-link" href="https://www.youtube.com/watch?v=uXWbxvfEpiA&t=1s" target="_blank" tabindex="0" aria-label="View Ruler's Authority demo" rel="noopener noreferrer"></a>
+            <h3>Ruler's Authority</h3>
+            <p>Telekinetic pull - Inspired by Solo Leveling</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- VFX -->
+      <section class="card-section" id="vfx">
+        <h2>Sample VFX</h2>
+        <ul class="simple-list">
+          <li class="simple-item">
+            <a class="simple-item-link" href="https://x.com/jscaleb8913/status/1998017189732069626" target="_blank" tabindex="0" aria-label="View Air Slash demo" rel="noopener noreferrer"></a>
+            <h3>Air Slash/Sparks/Ground Impact</h3>
+            <p>A VFX Bundle for a partner</p>
+          </li>
+          <li class="simple-item">
+            <a class="simple-item-link" href="https://x.com/jscaleb8913/status/1997977834246258998" target="_blank" tabindex="0" aria-label="View Rasengan demo" rel="noopener noreferrer"></a>
+            <h3>Rasengan</h3>
+            <p>Rasengan - Inspired by Naruto</p>
+          </li>
+          <li class="simple-item">
+            <a class="simple-item-link" href="https://x.com/jscaleb8913/status/2000938954099695732" target="_blank" tabindex="0" aria-label="View Fireball demo" rel="noopener noreferrer"></a>
+            <h3>Fireball</h3>
+            <p>Fireball VFX</p>
+          </li>
+          <li class="simple-item">
+            <a class="simple-item-link" href="https://x.com/jscaleb8913/status/2000951604707791309" target="_blank" tabindex="0" aria-label="View Waterfall demo" rel="noopener noreferrer"></a>
+            <h3>Waterfall</h3>
+            <p>Waterfall for the builders out there</p>
+          </li>
+          <li class="simple-item">
+            <a class="simple-item-link" href="https://x.com/jscaleb8913/status/2003468524665380941" target="_blank" tabindex="0" aria-label="View Fire Pillar demo" rel="noopener noreferrer"></a>
+            <h3>Fire Pillar</h3>
+            <p>Fire Pillar VFX</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Projects -->
+      <section class="card-section" id="projects">
+        <h2>Projects</h2>
+        <ul class="simple-list">
+          <li class="simple-item">
+            <a class="simple-item-link" href="https://www.roblox.com/games/11194961769/Glass-Rush" target="_blank" tabindex="0" aria-label="View Glass Rush" rel="noopener noreferrer"></a>
+            <h3>Glass Rush</h3>
+          </li>
+          <li class="simple-item">
+            <a class="simple-item-link" href="https://www.roblox.com/games/9209907104/FPS-and-Ping-Tester" target="_blank" tabindex="0" aria-label="View FPS and Ping Tester" rel="noopener noreferrer"></a>
+            <h3>FPS and Ping Tester</h3>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Contributions -->
+      <section class="card-section" id="contributions">
+        <h2>Contributions</h2>
+        <ul class="simple-list">
+          <li class="simple-item">
+            <a class="simple-item-link" href="https://www.roblox.com/games/119143885826271/The-Hunger" target="_blank" tabindex="0" aria-label="View The Hunger" rel="noopener noreferrer"></a>
+            <h3>The Hunger &ndash; Momentum Games</h3>
+            <p>
+              One is the monster. Others hide.<br>
+              Find stuff, try to not get bodied.<br>
+              (By Momentum Games)
+            </p>
+          </li>
+          <li class="simple-item">
+            <!-- No link provided, visually clickable only -->
+            <h3>Collab: &lt;@1007100809307242496&gt; (on discord)</h3>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <!-- Credits & Vouches -->
+    <section class="credits-section" id="vouches">
+      <p>
+        <b>Note:</b> If I did something for you and you want to give feedback or a vouch, DM anytime. No stress.<br>
+        (No public vouches listed right now.)
+      </p>
+      <p style="margin-top:1.3em;">
+        <b>Template Credits:</b>
+        <br>
+        Made by <a href="https://droploot.org" target="_blank" style="color:#b48e08;font-weight:700;" rel="noopener noreferrer">droploot.org</a><br>
+        Contact on Discord: <b>@0b.livion</b> for one yourself for free.
+      </p>
+    </section>
+  </main>
+  <script>
+    // Polyfill for :has for legacy browsers (degrades gracefully)
+    // Note: No action required since fallback is harmless, but in real projects a polyfill or alternate method can be added
+
+    // Nav highlight (no scroll-to-top; nav highlight only)
+    const sectionIds = ['about','scripting','vfx','projects','contributions','vouches'];
+    const navLinks = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+
+    function getOffsetTop(elem) {
+      if (!elem) return 0;
+      var offsetTop = 0;
+      do {
+        if (!isNaN(elem.offsetTop)) offsetTop += elem.offsetTop;
+        elem = elem.offsetParent;
+      } while(elem);
+      return offsetTop;
+    }
+
+    function setActiveNav() {
+      let idx = 0, found = false;
+      for (let i = sectionIds.length-1; i>=0; --i) {
+        const el = document.getElementById(sectionIds[i]);
+        const offset = getOffsetTop(el);
+        // fallback for browsers without scrollY
+        const scrollPosition = (typeof window.scrollY !== "undefined" ? window.scrollY : window.pageYOffset || document.documentElement.scrollTop || 0);
+        if (el && (scrollPosition + 86) >= offset) {
+          idx = i; found = true; break;
+        }
+      }
+      navLinks.forEach(function(a,i){a.classList.toggle('active', i===idx && found);});
+    }
+
+    if (window.requestAnimationFrame) {
+      window.addEventListener('scroll', function(){ window.requestAnimationFrame(setActiveNav); });
+    } else {
+      window.addEventListener('scroll', setActiveNav);
+    }
+    window.addEventListener('DOMContentLoaded', setActiveNav);
+
+    // Smooth scroll for nav links (fallback for older browsers)
+    navLinks.forEach(function(link){
+      link.addEventListener('click', function(e) {
+        const id = this.getAttribute('href').slice(1);
+        const section = document.getElementById(id);
+        if (section) {
+          e.preventDefault();
+          var targetOffset = getOffsetTop(section) - 22;
+          if ('scrollBehavior' in document.documentElement.style) {
+            window.scrollTo({ top: targetOffset, behavior: 'smooth' });
+          } else {
+            window.scrollTo(0, targetOffset); // fallback, no smooth scroll
+          }
+        }
+      });
+      if ('ontouchstart' in window) {
+        // Make links faster on mobile
+        link.addEventListener('touchstart', function(){ /* touch active tints handled in CSS */ });
+      }
+    });
+
+    // Clickable site title scrolls to top
+    const siteTitleEl = document.getElementById('home-title-link');
+    if (siteTitleEl) {
+      siteTitleEl.addEventListener('click', function(){
+        if ('scrollBehavior' in document.documentElement.style) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          window.scrollTo(0, 0);
+        }
+      });
+      siteTitleEl.addEventListener('keypress', function(e){
+        if (e.key === 'Enter' || e.key === ' ') {
+          if ('scrollBehavior' in document.documentElement.style) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            window.scrollTo(0, 0);
+          }
+        }
+      });
+      // Allow for mobile tap highlight effect
+      if ('ontouchstart' in window) {
+        siteTitleEl.addEventListener('touchstart', function(){});
+      }
+    }
+
+    // Make .simple-item visually clickable, handle those without actual links
+    function simpleItemNoLinkFallback() {
+      var items = document.querySelectorAll('.simple-item');
+      for (var i = 0; i < items.length; ++i) {
+        var item = items[i];
+        var hasLink = false;
+        for (var j = 0; j < item.children.length; ++j) {
+          if (item.children[j].classList && item.children[j].classList.contains('simple-item-link')) {
+            hasLink = true;
+            break;
+          }
+        }
+        if (!hasLink) {
+          // Prevent duplicate listeners
+          if (!item._clickBound) {
+            item.addEventListener('click', function() {
+              this.classList.add('clicked');
+              var self = this;
+              setTimeout(function() { self.classList.remove('clicked'); }, 80);
+            });
+            // touch highlight
+            if ('ontouchstart' in window) {
+              item.addEventListener('touchstart', function(){});
+            }
+            item._clickBound = true;
+          }
+        }
+      }
+    }
+
+    // Call on DOMContentLoaded and after
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      simpleItemNoLinkFallback();
+    } else {
+      window.addEventListener('DOMContentLoaded', simpleItemNoLinkFallback);
+    }
+
+    // Support for Safari/iOS viewport fit
+    if ('CSS' in window && CSS.supports('padding-top: env(safe-area-inset-top)')) {
+      document.documentElement.style.setProperty('viewport-fit', 'cover');
+    }
+
+    // For IE, Edge, mobile: prevent double-tap-zoom
+    document.addEventListener('touchstart', function(){}, {passive: true});
+    // Optional: Detect IE and display a warning or fallback (not implemented)
+  </script>
+</body>
+</html>
